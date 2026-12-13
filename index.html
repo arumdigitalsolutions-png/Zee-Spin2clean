@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zee Spin2Clean — Laundromat &amp; Laundry Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F8FC;
+      --surface: #FFFFFF;
+      --surface-soft: #E5F1FA;
+      --text: #0F273D;
+      --text-muted: #526B82;
+      --primary: #1565A8;
+      --primary-dark: #0D4A7E;
+      --accent: #0E8A7D;
+      --sale-bg: #FCE8E6;
+      --sale-text: #B3261E;
+      --border: #D2E3F1;
+      --shadow: 0 10px 24px rgba(15, 39, 61, 0.06);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 104px;
+    }
+
+    /* Header & Banner */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .banner-wrap {
+      width: 100%;
+      max-height: 210px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .brand-bar {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 16px 20px;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      width: 92px;
+      height: 92px;
+      margin: -46px auto 10px;
+      position: relative;
+      z-index: 2;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 6px;
+      border: 3px solid var(--primary);
+      box-shadow: 0 8px 20px rgba(21, 101, 168, 0.22);
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .tagline {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-top: 3px;
+    }
+
+    /* Festive Promo Highlight Card */
+    .promo-banner {
+      margin-top: 14px;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      box-shadow: 0 10px 22px rgba(21, 101, 168, 0.22);
+    }
+
+    .promo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .promo-badge {
+      background: #FFD166;
+      color: #162433;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .promo-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .promo-now {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .promo-was {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: line-through;
+    }
+
+    .promo-quote {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #F2F8FD;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .promo-add-btn {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Container & Strict 2-Item Grid */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 12px 24px;
+    }
+
+    .section-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Product Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sale-flag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--sale-bg);
+      color: var(--sale-text);
+      border: 1px solid #F3B8B2;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Price ABOVE Title */
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .price {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .was-price {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 11px;
+      background: var(--text);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .add-btn:active {
+      transform: scale(0.98);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 3px;
+    }
+
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .step-qty {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Info / Collection & Delivery Card */
+    .info-card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .info-card h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+    }
+
+    .info-list li strong {
+      color: var(--text);
+    }
+
+    /* Fixed Bottom Oval Bag Bubble */
+    .bag-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      width: calc(100% - 32px);
+      max-width: 420px;
+    }
+
+    .bag-bubble {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(13, 74, 126, 0.36);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .bag-bubble:active {
+      transform: scale(0.98);
+    }
+
+    .bag-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .bag-count {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Bag Summary Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 39, 61, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 24px 24px 0 0;
+      padding: 20px 18px 26px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.18);
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: var(--surface-soft);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .bag-items {
+      overflow-y: auto;
+      padding: 12px 0;
+      flex: 1;
+    }
+
+    .empty-bag {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .bag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bag-row:last-child {
+      border-bottom: none;
+    }
+
+    .bag-item-info {
+      flex: 1;
+    }
+
+    .bag-item-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .bag-item-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .bag-row-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .notes-input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .subtotal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }
+
+    .copy-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wa-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: #25D366;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .wa-btn.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="banner-wrap">
+      <img src="IMG_5236.jpg" alt="Zee Spin2Clean banner" />
+    </div>
+    <div class="brand-bar">
+      <div class="logo-wrap">
+        <img src="IMG_5235.jpg" alt="Zee Spin2Clean Laundromat logo" />
+      </div>
+      <h1>Zee Spin2Clean</h1>
+      <p class="tagline">Laundromat • Embalenhle, 2285</p>
+
+      <div class="promo-banner">
+        <div class="promo-top">
+          <span class="promo-badge">Festive Special</span>
+          <div class="promo-prices">
+            <span class="promo-now">R1 000</span>
+            <span class="promo-was">R1 500</span>
+          </div>
+        </div>
+        <p class="promo-quote">"It's festive and you don't have time? Don't worry because I'm here for you."</p>
+        <button type="button" class="promo-add-btn" onclick="updateQty('festive-promo', 1)">+ Add Festive Promo (R1 000)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-label">Laundry &amp; Laundromat Services</div>
+    <div class="catalog-grid" id="catalogGrid"></div>
+
+    <section class="info-card" aria-label="Collection, Delivery and Address">
+      <h2>Collection, Delivery &amp; Address</h2>
+      <ul class="info-list">
+        <li><strong>Collection &amp; Delivery:</strong> R50 local, R90 surrounding areas.</li>
+        <li><strong>Address:</strong> Jabulani Crescent, Embalenhle Suburbs, Embalenhle, 2285, South Africa.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom Oval Bag Bubble -->
+  <div class="bag-bar">
+    <button class="bag-bubble" id="openBagBtn" type="button">
+      <span class="bag-left">
+        <span class="bag-count" id="bagCount">0</span>
+        <span>View Order Bag</span>
+      </span>
+      <span id="bagBubbleTotal">R0</span>
+    </button>
+  </div>
+
+  <!-- Bag Summary Modal -->
+  <div class="modal-backdrop" id="bagModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Your Order Bag</h2>
+        <button class="close-btn" id="closeBagBtn" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="bag-items" id="bagItemsList"></div>
+
+      <input
+        type="text"
+        id="orderNotes"
+        class="notes-input"
+        placeholder="Local (R50) / Surrounding (R90) collection or delivery address..."
+      />
+
+      <div class="subtotal-bar">
+        <span>Estimated Subtotal</span>
+        <span id="modalSubtotal">R0</span>
+      </div>
+
+      <div class="modal-actions">
+        <button class="copy-btn" id="copyOrderBtn" type="button">Copy Summary</button>
+        <a class="wa-btn disabled" id="waOrderLink" href="#" target="_blank" rel="noopener">
+          Send on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "27795652025";
+    const BUSINESS_NAME = "Zee Spin2Clean";
+
+    const PRODUCTS = [
+      {
+        id: "festive-promo",
+        title: "Festive Special Package",
+        price: 1000,
+        wasPrice: 1500,
+        saleFlag: "Sale",
+        image: "IMG_5236.jpg",
+        subtitle: "It's festive and you don't have time? Don't worry because I'm here for you."
+      },
+      {
+        id: "laundromat-basket-dropoff",
+        title: "Laundromat Basket Drop-Off",
+        price: 200,
+        wasPrice: 250,
+        saleFlag: "Sale",
+        image: "IMG_5241.jpg",
+        subtitle: "Laundry baskets ready for wash & spin service"
+      },
+      {
+        id: "folded-laundry-basket",
+        title: "Folded Laundry Basket Service",
+        price: 200,
+        wasPrice: 250,
+        saleFlag: "Sale",
+        image: "IMG_5242.jpg",
+        subtitle: "Cleaned, neat & folded laundry basket"
+      },
+      {
+        id: "detergent-softener-wash",
+        title: "Detergent & Softener Wash Pack",
+        price: 200,
+        wasPrice: 250,
+        saleFlag: "Sale",
+        image: "IMG_5243.jpg",
+        subtitle: "Wash care with detergent, fabric softener & bar soap"
+      },
+      {
+        id: "blankets",
+        title: "Blankets",
+        price: 150,
+        wasPrice: 200,
+        saleFlag: "Sale",
+        image: "IMG_5244.jpg",
+        subtitle: "Blanket wash & care service"
+      }
+    ];
+
+    const cart = {};
+
+    const catalogGrid = document.getElementById("catalogGrid");
+    const bagCountEl = document.getElementById("bagCount");
+    const bagBubbleTotalEl = document.getElementById("bagBubbleTotal");
+    const bagModal = document.getElementById("bagModal");
+    const bagItemsList = document.getElementById("bagItemsList");
+    const modalSubtotalEl = document.getElementById("modalSubtotal");
+    const orderNotesInput = document.getElementById("orderNotes");
+    const copyOrderBtn = document.getElementById("copyOrderBtn");
+    const waOrderLink = document.getElementById("waOrderLink");
+
+    function formatR(amount) {
+      return `R${Number(amount).toLocaleString("en-ZA")}`;
+    }
+
+    function renderCatalog() {
+      catalogGrid.innerHTML = PRODUCTS.map(product => {
+        const qty = cart[product.id] ? cart[product.id].qty : 0;
+
+        const actionHtml = qty === 0
+          ? `<button type="button" class="add-btn" onclick="updateQty('${product.id}', 1)">+ Add to Bag</button>`
+          : `<div class="stepper">
+              <button type="button" class="step-btn" onclick="updateQty('${product.id}', -1)">&minus;</button>
+              <span class="step-qty">${qty} in bag</span>
+              <button type="button" class="step-btn" onclick="updateQty('${product.id}', 1)">+</button>
+            </div>`;
+
+        return `
+          <article class="card">
+            <div class="img-wrap">
+              <img src="${product.image}" alt="${product.title}" loading="lazy" />
+              ${product.saleFlag ? `<span class="sale-flag">${product.saleFlag}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="price-row">
+                <span class="price">${formatR(product.price)}</span>
+                ${product.wasPrice ? `<span class="was-price">${formatR(product.wasPrice)}</span>` : ""}
+              </div>
+              <h2 class="title">${product.title}</h2>
+              <p class="subtitle">${product.subtitle}</p>
+              <div class="card-footer">
+                ${actionHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.updateQty = function(productId, delta) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!cart[productId]) {
+        cart[productId] = {
+          productId,
+          title: product.title,
+          price: product.price,
+          qty: 0
+        };
+      }
+
+      cart[productId].qty += delta;
+      if (cart[productId].qty <= 0) {
+        delete cart[productId];
+      }
+
+      renderCatalog();
+      renderBag();
+    };
+
+    function getOrderSummaryText() {
+      const entries = Object.values(cart);
+      if (entries.length === 0) return "";
+
+      let total = 0;
+      const lines = entries.map(item => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+        return `• ${item.qty}x ${item.title} — ${formatR(lineTotal)}`;
+      });
+
+      const note = orderNotesInput.value.trim();
+      let text = `Hi ${BUSINESS_NAME}! I'd like to book/order:\n\n${lines.join("\n")}\n\nEstimated Subtotal: ${formatR(total)}`;
+      if (note) {
+        text += `\nNotes / Collection & Delivery: ${note}`;
+      }
+      return text;
+    }
+
+    function renderBag() {
+      const entries = Object.values(cart);
+      let totalQty = 0;
+      let subtotal = 0;
+
+      entries.forEach(item => {
+        totalQty += item.qty;
+        subtotal += item.price * item.qty;
+      });
+
+      bagCountEl.textContent = totalQty;
+      bagBubbleTotalEl.textContent = formatR(subtotal);
+      modalSubtotalEl.textContent = formatR(subtotal);
+
+      if (entries.length === 0) {
+        bagItemsList.innerHTML = `<div class="empty-bag">Your bag is empty. Tap "+ Add to Bag" on any service or promo to get started.</div>`;
+        waOrderLink.classList.add("disabled");
+        waOrderLink.href = "#";
+      } else {
+        bagItemsList.innerHTML = entries.map(item => `
+          <div class="bag-row">
+            <div class="bag-item-info">
+              <div class="bag-item-title">${item.title}</div>
+              <div class="bag-item-meta">${formatR(item.price)} each</div>
+            </div>
+            <div class="bag-row-controls">
+              <button type="button" class="mini-btn" onclick="updateQty('${item.productId}', -1)">&minus;</button>
+              <span style="font-weight:700; font-size:0.85rem; min-width:18px; text-align:center;">${item.qty}</span>
+              <button type="button" class="mini-btn" onclick="updateQty('${item.productId}', 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+
+        const encoded = encodeURIComponent(getOrderSummaryText());
+        waOrderLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+        waOrderLink.classList.remove("disabled");
+      }
+    }
+
+    orderNotesInput.addEventListener("input", () => {
+      if (Object.keys(cart).length > 0) {
+        const encoded = encodeURIComponent(getOrderSummaryText());
+        waOrderLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+      }
+    });
+
+    copyOrderBtn.addEventListener("click", () => {
+      const text = getOrderSummaryText();
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = copyOrderBtn.textContent;
+        copyOrderBtn.textContent = "Copied!";
+        setTimeout(() => { copyOrderBtn.textContent = orig; }, 1600);
+      });
+    });
+
+    document.getElementById("openBagBtn").addEventListener("click", () => {
+      renderBag();
+      bagModal.classList.add("open");
+    });
+
+    document.getElementById("closeBagBtn").addEventListener("click", () => {
+      bagModal.classList.remove("open");
+    });
+
+    bagModal.addEventListener("click", (e) => {
+      if (e.target === bagModal) {
+        bagModal.classList.remove("open");
+      }
+    });
+
+    renderCatalog();
+    renderBag();
+  </script>
+</body>
+</html>
